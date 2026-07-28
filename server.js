@@ -8,6 +8,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
+app.set('trust proxy', 1); // Railway sits behind a proxy; without this req.protocol reports 'http'
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
 
